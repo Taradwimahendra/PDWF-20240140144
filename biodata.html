@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Biodata</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="biodata.css">
+</head>
+<body>
+    <div class="container">
+        <section class="card">
+            <h2>📇 Hasil Input Biodata</h2>
+            <div style="margin-top: 20px; display: grid; gap: 10px;">
+                <p><strong>Nama:</strong> <span id="display_nama">-</span></p>
+                <p><strong>NIM:</strong> <span id="display_nim">-</span></p>
+                <p><strong>Prodi:</strong> <span id="display_prodi">-</span></p>
+                <p><strong>Semester:</strong> <span id="display_semester">-</span></p>
+            </div>
+            <br>
+            <a href="form_input.html" class="tag">Edit Data</a>
+            <a href="hobi.html" class="btn-back" style="margin-left: 20px;">Lihat Hobi →</a>
+        </section>
+    </div>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('userProfile'));
+        if(data) {
+            document.getElementById('display_nama').innerText = data.nama;
+            document.getElementById('display_nim').innerText = data.nim;
+            document.getElementById('display_prodi').innerText = data.prodi;
+            document.getElementById('display_semester').innerText = data.semester;
+        }
+    </script>
+</body>
+</html>

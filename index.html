@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+ <html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tara Dwi Mahendra | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .bento-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="text-align: center; margin-bottom: 50px;">
+            <h1>DASHBOARD</h1>
+        </header>
+
+        <nav class="bento-grid">
+            <a href="form.html" class="card" style="border: 1px dashed var(--accent-secondary); background: rgba(6, 182, 212, 0.05);">
+                <h3>📝 Input/Edit Data</h3>
+            </a>
+
+            <a href="biodata.html" class="card">
+                <h3>📇 Lihat Biodata</h3>
+            </a>
+
+           <a href="hobi.html" class="card" style="grid-column: span 2; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <h3>🎸 Eksplorasi Hobi</h3>
+            </a>
+        </nav>
+    </div>
+
+    <script>
+            window.onload = function() {
+            const storedData = localStorage.getItem('userProfile');
+            
+            if(storedData) {
+                const data = JSON.parse(storedData);
+                
+                if(data.nama) {
+                    document.getElementById('welcome_name').innerText = data.nama;
+                }
+                if(data.prodi && data.semester) {
+                    document.getElementById('welcome_role').innerText = 
+                        data.prodi + " Student | Semester " + data.semester;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

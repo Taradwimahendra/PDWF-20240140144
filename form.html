@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Input Data</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="form.css">
+</head>
+<body>
+    <div class="container">
+        <section class="card">
+            <h2>✍️ Isi Data Diri & Hobi</h2>
+            <form id="biodataForm">
+                <fieldset>
+                    <legend>Biodata Akademik</legend>
+                    <input type="text" id="nama" placeholder="Nama Lengkap" required>
+                    <input type="text" id="nim" placeholder="NIM Anda" required>
+                    <input type="text" id="prodi" placeholder="Program Studi" required>
+                    <select id="semester" required>
+                        <option value="" disabled selected>Pilih Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                        <option value="4">Semester 4</option>
+                        <option value="5">Semester 5</option>
+                        <option value="6">Semester 6</option>
+                        <option value="7">Semester 7</option>
+                        <option value="8">Semester 8</option>
+                    </select>
+                </fieldset>
+
+                <fieldset style="margin-top: 20px;">
+                    <legend>Hobi & Minat</legend>
+                    <textarea id="hobi_cyber" placeholder="Ceritakan hobi kamu..." rows="3"></textarea>
+                    <textarea id="hobi_web" placeholder="Ceritakan minat kamu..." rows="3"></textarea>
+                </fieldset>
+
+                <div style="margin-top: 20px; text-align: center;">
+                    <button type="submit" class="btn-main">Simpan & Lihat Hasil</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('biodataForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil data dari form
+            const data = {
+                nama: document.getElementById('nama').value,
+                nim: document.getElementById('nim').value,
+                prodi: document.getElementById('prodi').value,
+                semester: document.getElementById('semester').value,
+                hobi_cyber: document.getElementById('hobi_cyber').value,
+                hobi_web: document.getElementById('hobi_web').value
+            };
+
+            // Simpan ke LocalStorage
+            localStorage.setItem('userProfile', JSON.stringify(data));
+            
+            // Pindah ke halaman biodata
+            window.location.href = 'biodata.html';
+        });
+    </script>
+</body>
+</html>

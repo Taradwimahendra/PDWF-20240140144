@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Hobi | Minat</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="hobi.css">
+</head>
+<body>
+    <div class="container">
+        <h1>My Personal Interest</h1>
+        
+        <div class="card">
+            <h3>🛡️ Hobi</h3>
+            <p id="display_hobi">Belum ada data hobi.</p>
+        </div>
+
+        <div class="card">
+            <h3>🎨 Minat</h3>
+            <p id="display_minat">Belum ada data Minat.</p>
+        </div>
+
+        <a href="index.html" class="btn-back">← Back to Dashboard</a>
+    </div>
+
+    <script>
+    const data = JSON.parse(localStorage.getItem('userProfile'));
+    if(data) {
+        // ID harus sesuai dengan yang ada di tag <p> (display_hobi & display_minat)
+        document.getElementById('display_hobi').innerText = data.hobi_cyber || "Masih kosong.";
+        document.getElementById('display_minat').innerText = data.hobi_web || "Masih kosong.";
+    }
+</script>
+</body>
+</html>
